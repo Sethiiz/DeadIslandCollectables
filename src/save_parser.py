@@ -3,7 +3,10 @@ from __future__ import annotations
 import gzip
 import os
 import struct
-import winreg
+try:
+    import winreg
+except ImportError:
+    winreg = None
 
 from .models import AreaResult, CollectableReport
 
@@ -25,6 +28,8 @@ MAPS = [
 
 
 def find_steam_path() -> str | None:
+    if winreg is None:
+        return None
     locations = [
         (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\Valve\Steam",            "InstallPath"),
         (winreg.HKEY_LOCAL_MACHINE, r"SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath"),
